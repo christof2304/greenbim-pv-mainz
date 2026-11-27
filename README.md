@@ -1,4 +1,4 @@
-# PV-Potenzial von CityGML bis BIM – nur mit offener Software
+# Ermittlung des PV-Potenzials von Gebäuden mittels Open-Source-Software
 
 Gastvortrag im Wahlmodul **Green Building Information Modeling**, Hochschule Mainz
 Montag, 07.12.2026, 17:00–18:30 Uhr (online)
