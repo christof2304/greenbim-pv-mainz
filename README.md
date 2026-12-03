@@ -30,6 +30,11 @@ data/
   haus_bretzenheim(_pv).ifc  Einfamilienhaus (Satteldach) als IFC, mit PV-Belegung
   hs_mainz_gebaeude(_pv).ifc Hochschulgebäude (Flachdach) als IFC, mit PV-Belegung
 sandcastle/
+  mitmachen/                 Mitmachteil der Vorlesung: 3 Blöcke zum Anhängen
+    block1_gebaeude.js       LoD2-Gebäude aus Cesium ion, Attribute per Klick
+    block2_pv_potenzial.js   PV-Potenzial berechnen, Gebäude einfärben
+    block3_module.js         Gebäude auswählen, PV-Module legen, Python-Befehl
+    README.md                Anleitung Schritt für Schritt
   01_load_ion.js             eigenes ion-Asset laden, Attribute per Klick
   02_sun.js                  Sonnenstand über dem Campus
   schritt4/                  Einstrahlung in 4 Stufen, jede Stufe eine lauffähige Datei
@@ -50,12 +55,15 @@ python/
   SCHRITT6.md                Anleitung: Modulbelegung, Ertrag, Ökobilanz
 ```
 
-## Schnellstart Sandcastle (Schritte 3–4)
+## Schnellstart Sandcastle (Mitmachteil)
 
-1. https://sandcastle.cesium.com öffnen
-2. Inhalt von [`sandcastle/schritt4/stufe0_start.js`](sandcastle/schritt4/stufe0_start.js) in den Editor kopieren. In der Token-Zeile die `//` entfernen und den Token aus dem Zoom-Chat einsetzen.
-3. **Run** klicken. Mit der Zeitleiste die Uhrzeit verschieben. Am Anfang sind die Dächer noch weiß.
-4. Die drei `TODO`s der Reihe nach lösen. Welche Zeile wodurch ersetzt wird, steht in [`sandcastle/schritt4/README.md`](sandcastle/schritt4/README.md). Wer hängen bleibt, fügt einfach die Datei der nächsten Stufe komplett ein, die letzte Stufe ist die Lösung.
+1. https://sandcastle.cesium.com öffnen, **New Sandcastle** klicken.
+2. Mit der Lupe (Geocoder) nach `Lucy-Hillebrand-Straße Mainz` suchen und hinfliegen.
+3. [`block1_gebaeude.js`](sandcastle/mitmachen/block1_gebaeude.js) unten anhängen, Token aus dem Zoom-Chat einsetzen, **Run**: LoD2-Gebäude der HS.
+4. [`block2_pv_potenzial.js`](sandcastle/mitmachen/block2_pv_potenzial.js) anhängen, **Run**: Gebäude nach PV-Potenzial eingefärbt.
+5. [`block3_module.js`](sandcastle/mitmachen/block3_module.js) anhängen, **Run**: Gebäude anklicken, **Module legen**.
+
+Details und Fehlerhilfe: [`sandcastle/mitmachen/README.md`](sandcastle/mitmachen/README.md).
 
 ## Schnellstart Python (Schritte 5–6)
 
