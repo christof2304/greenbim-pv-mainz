@@ -35,15 +35,7 @@ sandcastle/
     block2_pv_potenzial.js   PV-Potenzial berechnen, Gebäude einfärben
     block3_module.js         Gebäude auswählen, PV-Module legen, Python-Befehl
     README.md                Anleitung Schritt für Schritt
-  01_load_ion.js             eigenes ion-Asset laden, Attribute per Klick
-  02_sun.js                  Sonnenstand über dem Campus
-  schritt4/                  Einstrahlung in 4 Stufen, jede Stufe eine lauffähige Datei
-    stufe0_start.js          drei Lücken, Dächer weiß
-    stufe1_farbe.js          TODO 1 gelöst
-    stufe2_normale.js        TODO 2 gelöst
-    stufe3_einfallswinkel.js TODO 3 gelöst = Lösung
-    README.md                die drei Code-Zeilen zum Kopieren
-  make_stufen.py             erzeugt die Stufen aus schritt4/_vorlage.js
+    PROMPTS.md               Prompts, um die Blöcke von einer KI schreiben zu lassen
 python/
   clip_citygml.py            Kachel zuschneiden
   citygml_roofs.py           Dachflächen aus CityGML -> GeoJSON

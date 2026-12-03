@@ -4,6 +4,8 @@ Ihr braucht nur einen Browser. Der Code kommt in drei Blöcken, die ihr nacheina
 
 Einen Block kopieren: Datei öffnen, oben rechts auf *Copy raw file* klicken, in Sandcastle ans Ende einfügen.
 
+Ihr könnt die Blöcke auch von einer KI schreiben lassen. Die Prompts dafür stehen in [PROMPTS.md](PROMPTS.md).
+
 ## 1. Leeres Sandcastle öffnen
 
 [sandcastle.cesium.com](https://sandcastle.cesium.com) öffnen, oben links auf **New Sandcastle** klicken und mit **</>** den Code-Editor öffnen. Dort stehen nur drei Zeilen:
@@ -23,6 +25,8 @@ Oben rechts auf die **Lupe** klicken, `Lucy-Hillebrand-Straße Mainz` eingeben u
 Anhängen und **Run** klicken. Vorher in der Zeile `// Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";` die `//` löschen und den Token aus dem Zoom-Chat einsetzen.
 
 Ergebnis: Die grauen LoD2-Gebäude aus dem CityGML stehen auf dem Campus. Ein Klick auf ein Gebäude zeigt seine Attribute, darunter die `gml:id`.
+
+Außerdem werfen die Gebäude Schatten. Unten links wählt ihr einen Stichtag (21.03., 21.06., 23.09., 21.12.) und stellt mit dem Regler die Uhrzeit ein. Daneben stehen Sonnenhöhe und Azimut. Mit Play in der Uhr unten links läuft der Tag ab. Probiert den 21.12. um 12:20 Uhr: Die Sonne steht nur 16,6° hoch. Mit genau diesem Wert legt Block 3 den Reihenabstand auf Flachdächern fest.
 
 Ohne Token gibt es keine Gebäude. Die Blöcke 2 und 3 funktionieren trotzdem, sie zeigen dann die Dachflächen.
 
