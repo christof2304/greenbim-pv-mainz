@@ -28,7 +28,7 @@ handler.setInputAction((click) => {
   auswahlFeature = picked instanceof Cesium.Cesium3DTileFeature ? picked : null;
   if (auswahlFeature) auswahlFeature.color = GELB;
   pvModule.entities.removeAll();
-  zeige(`<b>Ausgewählt: ${id}</b>` + zusatzInfo(id) + knoepfe());
+  zeige(`<b>Ausgewählt: ${adresse(id)}</b><br>gml:id ${id}` + zusatzInfo(id) + knoepfe());
 }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
 // Knöpfe im Info-Kasten
@@ -157,7 +157,7 @@ function moduleLegen() {
       : `nicht belegt (${Math.round(d.spec)} kWh/kWp${res.possible ? "" : ", zu klein"})<br>`);
   });
   const kwpSum = (nSum * MOD_WP) / 1000;
-  zeige(`<b>${auswahlId}</b><br>${rows}<hr>` +
+  zeige(`<b>${adresse(auswahlId)}</b><br>gml:id ${auswahlId}<hr>${rows}<hr>` +
     `<b>${nSum} Module · ${de(kwpSum)} kWp · ${Math.round(kwhSum).toLocaleString("de-DE")} kWh/a</b><br>` +
     `≈ ${de((kwhSum * CO2_G_PER_KWH) / 1e6)} t CO₂/a (${CO2_G_PER_KWH} g/kWh)<br>` +
     `<span style="opacity:.7">Ohne Verschattung. Das IFC dazu erzeugt Schritt 5+6 in Python.</span>` + knoepfe());
@@ -169,7 +169,7 @@ function pythonBefehl() {
     `cd PFAD\\ZUM\\REPO\\greenbim-pv-mainz\\python\n` +
     `python citygml_to_ifc.py ../data/campus_lod2.gml ${auswahlId} ../data/${auswahlId}.ifc\n` +
     `python module_layout.py ../data/${auswahlId}.ifc ../data/${auswahlId}_pv.ifc`;
-  zeige(`<b>Schritt 5+6 für ${auswahlId}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen (nach ZIP-Download: <code>greenbim-pv-mainz-main</code>):` +
+  zeige(`<b>Schritt 5+6 für ${adresse(auswahlId)}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen (nach ZIP-Download: <code>greenbim-pv-mainz-main</code>):` +
     `<pre style="white-space:pre-wrap;background:rgba(0,0,0,.4);padding:6px 8px;border-radius:6px;font-size:12px">${cmd}</pre>` +
     knoepfe());
 }

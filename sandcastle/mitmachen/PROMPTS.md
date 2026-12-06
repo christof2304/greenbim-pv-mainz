@@ -35,7 +35,10 @@ Erweitere den Code so:
    Wenn das Laden scheitert, eine verständliche Meldung anzeigen statt abzubrechen.
 5. Ein Info-Kasten oben links (per JavaScript erzeugtes div, halbtransparent dunkel).
 6. Bei Linksklick auf ein Gebäude (Cesium3DTileFeature) im Info-Kasten alle Attribute
-   anzeigen (getPropertyIds / getProperty), als Überschrift das Attribut "gml:id".
+   anzeigen (getPropertyIds / getProperty). Als Überschrift die Adresse aus dieser Liste
+   (JSON-Objekt gml:id -> "Straße Nr.", mit fetch laden):
+   https://raw.githubusercontent.com/christof2304/greenbim-pv-mainz/main/data/campus_adressen.json
+   Steht das Gebäude nicht in der Liste: "Gebäude ohne eigene Adresse". Darunter das Attribut "gml:id".
 7. Schattenwurf: viewer.shadows einschalten, das Gelände empfängt Schatten,
    globe.enableLighting. Unten links eine Box mit Auswahl des Stichtags
    (21.03., 21.06., 23.09., 21.12. 2026, Ortszeit Mainz mit MEZ/MESZ) und einem Regler
@@ -46,7 +49,7 @@ Erweitere den Code so:
 Gib mir den kompletten Code zurück, Kommentare kurz und auf Deutsch.
 ```
 
-**Prüfen:** Graue Gebäude stehen auf dem Gelände (nicht 48 m darüber). Ein Klick zeigt die Attribute, die `gml:id` beginnt mit `DERPLP`. Am 21.12. um 12:20 Uhr zeigt die Box etwa 16,6° Sonnenhöhe und 179° Azimut, die Schatten fallen lang nach Norden.
+**Prüfen:** Graue Gebäude stehen auf dem Gelände (nicht 48 m darüber). Ein Klick zeigt Adresse und Attribute, die `gml:id` beginnt mit `DERPLP`. Lucy-Hillebrand-Straße 2 hat die `gml:id` `DERPLP150000jVVi`. Am 21.12. um 12:20 Uhr zeigt die Box etwa 16,6° Sonnenhöhe und 179° Azimut, die Schatten fallen lang nach Norden.
 
 ---
 

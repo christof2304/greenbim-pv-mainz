@@ -23,6 +23,7 @@ Montag, 07.12.2026, 17:00–18:30 Uhr (online)
 data/
   campus_lod2.gml            LoD2-Ausschnitt Campus HS Mainz + Bretzenheim (450 Gebäude)
   campus_roofs.geojson       1205 Dachflächen mit Neigung, Azimut, Fläche
+  campus_adressen.json       gml:id -> Adresse (243 Gebäude, für den Info-Kasten in Sandcastle)
   campus_roofs_pv.geojson    + Einstrahlung, Ertrag, Eignung (für Sandcastle)
   campus_roofs_pv.csv        dasselbe als Tabelle (Excel: Trennzeichen ;)
   poa_lookup.json            Jahreseinstrahlung/Ertrag nach Neigung x Azimut (Mainz)
@@ -31,14 +32,14 @@ data/
   hs_mainz_gebaeude(_pv).ifc Hochschulgebäude (Flachdach) als IFC, mit PV-Belegung
 sandcastle/
   mitmachen/                 Mitmachteil der Vorlesung: 3 Blöcke zum Anhängen
-    block1_gebaeude.js       LoD2-Gebäude aus Cesium ion, Attribute per Klick
+    block1_gebaeude.js       LoD2-Gebäude aus Cesium ion, Adresse und Attribute per Klick
     block2_pv_potenzial.js   PV-Potenzial berechnen, Gebäude einfärben
     block3_module.js         Gebäude auswählen, PV-Module legen, Python-Befehl
     README.md                Anleitung Schritt für Schritt
     PROMPTS.md               Prompts, um die Blöcke von einer KI schreiben zu lassen
 python/
   clip_citygml.py            Kachel zuschneiden
-  citygml_roofs.py           Dachflächen aus CityGML -> GeoJSON
+  citygml_roofs.py           Dachflächen aus CityGML -> GeoJSON (+ Adressliste)
   pv_yield.py                Einstrahlung und Ertrag (pvlib, PVGIS-TMY)
   citygml_to_ifc.py          ein Gebäude -> georeferenziertes IFC4
   ifc_roofs.py               Dachflächen aus beliebigem IFC (z. B. Revit) bewerten
@@ -72,7 +73,7 @@ python ifc_roofs.py ../pfad/zu/eurem_modell.ifc
 python module_layout.py ../pfad/zu/eurem_modell.ifc eurem_modell_pv.ifc
 
 # kompletter Weg ab CityGML (andere Gebäude-ID per Klick in Cesium ermitteln):
-python citygml_roofs.py ../data/campus_lod2.gml ../data/campus_roofs.geojson
+python citygml_roofs.py ../data/campus_lod2.gml ../data/campus_roofs.geojson --adressen ../data/campus_adressen.json
 python pv_yield.py ../data/campus_roofs.geojson ../data/campus_roofs_pv.geojson
 python citygml_to_ifc.py ../data/campus_lod2.gml DERPLP150000jSeO haus.ifc
 python module_layout.py haus.ifc haus_pv.ifc

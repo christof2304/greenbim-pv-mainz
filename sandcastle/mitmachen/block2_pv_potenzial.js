@@ -4,7 +4,7 @@
 //  Unten anhängen (unter Block 1), dann "Run".
 // =====================================================================
 
-const DATA = "https://raw.githubusercontent.com/christof2304/greenbim-pv-mainz/main/data/";
+// DATA = Daten-Ordner im GitHub-Repo, steht in Block 1
 // Dachflächen aus dem CityGML (Python: citygml_roofs.py): Umriss, Neigung, Ausrichtung, Fläche
 const dachJson = await (await fetch(DATA + "campus_roofs_pv.geojson")).json();
 // Ertragstabelle aus pvlib (Python: pv_yield.py): kWh pro kWp und Jahr für Neigung × Ausrichtung

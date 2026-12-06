@@ -24,7 +24,7 @@ Oben rechts auf die **Lupe** klicken, `Lucy-Hillebrand-Straße Mainz` eingeben u
 
 Anhängen und **Run** klicken. Vorher in der Zeile `// Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";` die `//` löschen und den Token aus dem Zoom-Chat einsetzen.
 
-Ergebnis: Die grauen LoD2-Gebäude aus dem CityGML stehen auf dem Campus. Ein Klick auf ein Gebäude zeigt seine Attribute, darunter die `gml:id`.
+Ergebnis: Die grauen LoD2-Gebäude aus dem CityGML stehen auf dem Campus. Ein Klick auf ein Gebäude zeigt seine Adresse, die `gml:id` und alle Attribute. Das Hauptgebäude der Hochschule, Lucy-Hillebrand-Straße 2, hat die `gml:id` `DERPLP150000jVVi`. Eine Hausnummer hat im Kataster meist nur das Hauptgebäude; Neben- und Anbauten stehen „ohne eigene Adresse“ da.
 
 Außerdem werfen die Gebäude Schatten. Unten links wählt ihr einen Stichtag (21.03., 21.06., 23.09., 21.12.) und stellt mit dem Regler die Uhrzeit ein. Daneben stehen Sonnenhöhe und Azimut. Mit Play in der Uhr unten links läuft der Tag ab. Probiert den 21.12. um 12:20 Uhr: Die Sonne steht nur 16,6° hoch. Mit genau diesem Wert legt Block 3 den Reihenabstand auf Flachdächern fest.
 

@@ -7,6 +7,8 @@
 // Token aus dem Zoom-Chat: die beiden // am Zeilenanfang löschen, Token einsetzen
 // Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";
 const ION_ASSET_ID = 6169981; // CityGML-Ausschnitt Campus HS Mainz (LoD2, als 3D Tiles)
+// Weitere Daten liegen im GitHub-Repo zur Vorlesung (mit Python aus demselben CityGML erzeugt)
+const DATA = "https://raw.githubusercontent.com/christof2304/greenbim-pv-mainz/main/data/";
 
 // Gelände statt glatter Erdkugel: Die Gebäude haben echte Höhen und sollen nicht schweben
 viewer.scene.setTerrain(Cesium.Terrain.fromWorldTerrain());
@@ -171,15 +173,21 @@ function gebaeudeId(picked) {
   return picked?.id?.properties?.building_id?.getValue();
 }
 
-// Klick auf ein Gebäude: alle Attribute aus dem CityGML anzeigen
+// Adressen aus dem CityGML (bldg:address, Python: citygml_roofs.py --adressen): gml:id -> "Straße Nr."
+// Eine Hausnummer hat meist nur das Hauptgebäude, Neben- und Anbauten stehen ohne eigene Adresse da.
+const adressen = await fetch(DATA + "campus_adressen.json").then((r) => r.json()).catch(() => ({}));
+const adresse = (id) => adressen[id] ?? "Gebäude ohne eigene Adresse";
+
+// Klick auf ein Gebäude: Adresse und alle Attribute aus dem CityGML anzeigen
 let zusatzInfo = (id) => ""; // Block 2 hängt hier das PV-Potenzial an
 const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
 handler.setInputAction((click) => {
   const picked = viewer.scene.pick(click.position);
   const id = gebaeudeId(picked);
   if (!id) return;
-  let html = `<b>${id}</b><br>`;
+  let html = `<b>${adresse(id)}</b><br>gml:id ${id}<br>`;
   if (picked instanceof Cesium.Cesium3DTileFeature) {
+    html += "<hr>";
     for (const name of picked.getPropertyIds()) html += `${name}: ${picked.getProperty(name)}<br>`;
   }
   zeige(html + zusatzInfo(id));

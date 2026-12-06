@@ -8,8 +8,11 @@ Die Koordinaten werden nach WGS84 (lon, lat) umgerechnet. Als Höhe wird die
 ellipsoidische Höhe ausgegeben (Normalhöhe + Geoidundulation), damit die Flächen
 in Cesium mit Cesium World Terrain an der richtigen Stelle liegen.
 
+Mit --adressen schreibt das Skript zusätzlich eine Liste gml:id -> Adresse
+(Straße und Hausnummer aus bldg:address), die Sandcastle im Info-Kasten zeigt.
+
 Beispiel:
-    python citygml_roofs.py ../data/campus_lod2.gml ../data/campus_roofs.geojson
+    python citygml_roofs.py ../data/campus_lod2.gml ../data/campus_roofs.geojson --adressen ../data/campus_adressen.json
 """
 import argparse
 import sys
@@ -25,6 +28,7 @@ NS = {
     "bldg": "http://www.opengis.net/citygml/building/1.0",
     "gml": "http://www.opengis.net/gml",
     "gen": "http://www.opengis.net/citygml/generics/1.0",
+    "xal": "urn:oasis:names:tc:ciq:xsdschema:xAL:2.0",
 }
 # Geoidundulation GCG2016 im Raum Mainz (Quasigeoid über GRS80). Für eine
 # Visualisierung reicht ein konstanter Wert; Abweichung im Stadtgebiet < 0,1 m.
@@ -76,11 +80,26 @@ def gen_attr(building, name):
     return el.text if el is not None else None
 
 
-def extract(path):
+def address(building):
+    """Straße und Hausnummer(n), z. B. 'Lucy-Hillebrand-Straße 2'; None, wenn nur der Ort angegeben ist."""
+    nummern = {}  # Straße -> Hausnummern, damit mehrere Adressen kurz bleiben ("…straße 2, 4")
+    for t in building.iterfind(".//bldg:address//xal:Thoroughfare", NS):
+        strasse = t.findtext("xal:ThoroughfareName", namespaces=NS)
+        if strasse:
+            nr = t.findtext("xal:ThoroughfareNumber", namespaces=NS)
+            nummern.setdefault(strasse, [])
+            if nr and nr not in nummern[strasse]:
+                nummern[strasse].append(nr)
+    return "; ".join(f"{s} {', '.join(n)}".strip() for s, n in nummern.items()) or None
+
+
+def extract(path, adressen=None):
     tree = etree.parse(path, etree.XMLParser(huge_tree=True))
     features = []
     for b in tree.getroot().iterfind(".//bldg:Building", NS):
         bid = b.get("{http://www.opengis.net/gml}id")
+        if adressen is not None and address(b):
+            adressen[bid] = address(b)
         func = b.findtext("bldg:function", namespaces=NS)
         roof_type = b.findtext("bldg:roofType", namespaces=NS)
         for rs in b.iterfind(".//bldg:RoofSurface", NS):
@@ -119,13 +138,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src")
     ap.add_argument("dst")
+    ap.add_argument("--adressen", metavar="JSON", help="zusätzlich gml:id -> Adresse als JSON schreiben")
     a = ap.parse_args()
-    feats = extract(a.src)
+    adressen = {} if a.adressen else None
+    feats = extract(a.src, adressen)
     with open(a.dst, "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": feats}, f, ensure_ascii=False, separators=(",", ":"))
     total = sum(ft["properties"]["area"] for ft in feats)
     nb = len({ft["properties"]["building_id"] for ft in feats})
     print(f"{len(feats)} Dachflächen von {nb} Gebäuden, {total:,.0f} m² Dachfläche -> {a.dst}")
+    if a.adressen:
+        with open(a.adressen, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(adressen.items())), f, ensure_ascii=False, indent=0)
+        print(f"{len(adressen)} Gebäude mit Adresse -> {a.adressen}")
 
 
 if __name__ == "__main__":
