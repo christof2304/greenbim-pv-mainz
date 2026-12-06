@@ -13,7 +13,7 @@ Einen Cesium-ion-Account braucht ihr nicht. Den Token für die LoD2-Gebäude gib
 
 3. **Blender** (≥ 4.2) installieren: https://www.blender.org/download/
    Darin das Add-on **Bonsai** installieren: https://bonsaibim.org/download.html
-4. **Python** (≥ 3.11) installieren, dann im Ordner `python/` ausführen:
+4. **Python** (≥ 3.11) installieren. Dieses Repo herunterladen (oben **Code → Download ZIP**, entpacken; der Ordner heißt `greenbim-pv-mainz-main`), dann im Unterordner `python/` ausführen:
    ```bash
    pip install -r requirements.txt
    ```

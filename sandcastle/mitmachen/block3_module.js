@@ -169,7 +169,7 @@ function pythonBefehl() {
     `cd PFAD\\ZUM\\REPO\\greenbim-pv-mainz\\python\n` +
     `python citygml_to_ifc.py ../data/campus_lod2.gml ${auswahlId} ../data/${auswahlId}.ifc\n` +
     `python module_layout.py ../data/${auswahlId}.ifc ../data/${auswahlId}_pv.ifc`;
-  zeige(`<b>Schritt 5+6 für ${auswahlId}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen:` +
+  zeige(`<b>Schritt 5+6 für ${auswahlId}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen (nach ZIP-Download: <code>greenbim-pv-mainz-main</code>):` +
     `<pre style="white-space:pre-wrap;background:#111;padding:6px;border-radius:4px;font-size:12px">${cmd}</pre>` +
     knoepfe());
 }

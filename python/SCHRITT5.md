@@ -18,10 +18,12 @@ Die ID ist die `gml:id` des Gebäudes im amtlichen Stadtmodell.
 
 ## 2. Einmalig: Python-Pakete installieren
 
-Terminal öffnen (Windows: PowerShell, Mac/Linux: Terminal) und in den Ordner `python/` des Repos wechseln:
+Repo herunterladen: auf GitHub **Code → Download ZIP**, dann entpacken. Der Ordner heißt `greenbim-pv-mainz-main`. Windows legt beim Entpacken oft einen zweiten gleichnamigen Ordner hinein; `python/` liegt dann im inneren.
+
+Terminal im Ordner `python/` öffnen. Am einfachsten unter Windows: den Ordner `python` im Explorer öffnen, in die Adresszeile `powershell` tippen, Enter. Oder per `cd`:
 
 ```bash
-cd greenbim-pv-mainz/python
+cd greenbim-pv-mainz-main/python   # nach git clone: greenbim-pv-mainz/python
 pip install -r requirements.txt
 ```
 
@@ -87,7 +89,7 @@ Damit werden PV-Module als `IfcSolarDevice` auf alle geeigneten Dachflächen gel
 
 | Meldung | Lösung |
 |---|---|
-| `can't open file '…\citygml_to_ifc.py': No such file or directory` | Ihr steht im falschen Ordner (z. B. `C:\WINDOWS\system32`). Zuerst `cd` in den Ordner `python` des Repos, z. B. `cd C:\Users\<name>\Downloads\greenbim-pv-mainz\python`. |
+| `can't open file '…\citygml_to_ifc.py': No such file or directory` | Ihr steht im falschen Ordner (z. B. `C:\WINDOWS\system32`). Zuerst `cd` in den Ordner `python` des Repos, z. B. `cd C:\Users\<name>\Downloads\greenbim-pv-mainz-main\python`. Oder im Explorer im Ordner `python` in die Adresszeile `powershell` tippen. |
 | `Gebäude … nicht gefunden` | ID falsch kopiert (Groß-/Kleinschreibung beachten). In Sandcastle erneut klicken. |
 | `ModuleNotFoundError` | `pip install -r requirements.txt` im Ordner `python/` ausführen. |
 | `python` wird nicht gefunden | Python installieren, unter Windows evtl. `py` statt `python` verwenden. |
