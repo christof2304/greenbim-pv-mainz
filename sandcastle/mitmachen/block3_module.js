@@ -165,12 +165,17 @@ function moduleLegen() {
 
 function pythonBefehl() {
   if (!auswahlId) return zeige("Bitte zuerst ein <b>Gebäude</b> anklicken.");
-  const cmd =
-    `cd PFAD\\ZUM\\REPO\\greenbim-pv-mainz\\python\n` +
-    `python citygml_to_ifc.py ../data/campus_lod2.gml ${auswahlId} ../data/${auswahlId}.ifc\n` +
-    `python module_layout.py ../data/${auswahlId}.ifc ../data/${auswahlId}_pv.ifc`;
-  zeige(`<b>Schritt 5+6 für ${adresse(auswahlId)}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen (nach ZIP-Download: <code>greenbim-pv-mainz-main</code>):` +
-    `<pre style="white-space:pre-wrap;background:rgba(0,0,0,.4);padding:6px 8px;border-radius:6px;font-size:12px">${cmd}</pre>` +
+  // Jeder Befehl in einem eigenen Kasten: Dreifachklick markiert genau diese Zeile
+  const befehl = (text) =>
+    `<pre style="white-space:pre-wrap;background:rgba(0,0,0,.4);padding:6px 8px;border-radius:6px;font-size:12px;margin:4px 0 8px">${text}</pre>`;
+  zeige(`<b>Schritt 5+6 für ${adresse(auswahlId)}</b><br>` +
+    `1. Im heruntergeladenen Repo (<code>greenbim-pv-mainz-main</code>) den Ordner <code>python</code> im Explorer öffnen.<br>` +
+    `2. Oben in die Adresszeile <code>powershell</code> tippen, Enter.<br>` +
+    `3. Schritt 5, Gebäude als IFC: Zeile kopieren (Dreifachklick markiert sie), in PowerShell einfügen, Enter.` +
+    befehl(`python citygml_to_ifc.py ../data/campus_lod2.gml ${auswahlId} ../data/${auswahlId}.ifc`) +
+    `4. Schritt 6, Module ins IFC, genauso:` +
+    befehl(`python module_layout.py ../data/${auswahlId}.ifc ../data/${auswahlId}_pv.ifc`) +
+    `Das Ergebnis <code>${auswahlId}_pv.ifc</code> liegt im Ordner <code>data</code> und lässt sich in Blender + Bonsai öffnen.` +
     knoepfe());
 }
 

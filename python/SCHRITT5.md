@@ -9,12 +9,10 @@ Ihr braucht: Python ≥ 3.11 mit den Paketen aus `requirements.txt` und, zum Ans
 
 ## 1. Gebäude in Sandcastle auswählen
 
-1. In Sandcastle auf das **Dach** des gewünschten Gebäudes klicken.
-2. In der Info-Box rechts die Zeile **`building_id`** suchen und den Wert kopieren, z. B. `DERPLP200003IGOM`.
+1. In Sandcastle auf das gewünschte Gebäude klicken. Der Info-Kasten oben links zeigt seine Adresse und darunter die **`gml:id`**, z. B. Lucy-Hillebrand-Straße 2 → `DERPLP150000jVVi`.
+2. Mit [`block3_module.js`](../sandcastle/mitmachen/block3_module.js) zeigt **„Module legen“** die Belegung vorab im 3D-Modell, und **„Befehl Schritt 5+6“** zeigt beide Python-Befehle schon mit der richtigen ID, jeden zum Kopieren in einem eigenen Kasten.
 
-Die ID ist die `gml:id` des Gebäudes im amtlichen Stadtmodell.
-
-**Abkürzung:** In Sandcastle mit [`block3_module.js`](../sandcastle/mitmachen/block3_module.js) ein Gebäude anklicken und dann den Button **„Befehl Schritt 5+6“** drücken. Er zeigt beide Python-Befehle schon mit der richtigen ID. Mit **„Module legen“** seht ihr die Belegung vorab im 3D-Modell.
+Die ID ist die `gml:id` des Gebäudes im amtlichen Stadtmodell. Ohne Block 3 kopiert ihr sie aus dem Info-Kasten (Doppelklick markiert sie) und setzt sie in die Befehle unten ein.
 
 ## 2. Einmalig: Python-Pakete installieren
 

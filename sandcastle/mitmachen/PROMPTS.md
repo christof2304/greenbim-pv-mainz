@@ -124,8 +124,9 @@ Erweitere ihn so, dass man ein Gebäude auswählen und PV-Module auf seine Däch
    - Module als dunkelblaue Polygone mit heller Kante, leicht über dem Dach.
    Im Info-Kasten je Dachfläche Anzahl Module, kWp und kWh/kWp, darunter die Summe:
    Module, kWp, kWh/a und CO₂-Einsparung mit 380 g/kWh.
-3. "Befehl Schritt 5+6" zeigt diesen Text zum Kopieren, mit der gml:id des Gebäudes statt <ID>:
-   cd PFAD\ZUM\REPO\greenbim-pv-mainz\python
+3. "Befehl Schritt 5+6" zeigt den Hinweis, im Explorer den Ordner python des Repos zu öffnen
+   und in die Adresszeile powershell zu tippen. Darunter diese zwei Befehle, jeder in einem
+   eigenen Kasten zum Kopieren, mit der gml:id des Gebäudes statt <ID>:
    python citygml_to_ifc.py ../data/campus_lod2.gml <ID> ../data/<ID>.ifc
    python module_layout.py ../data/<ID>.ifc ../data/<ID>_pv.ifc
 
