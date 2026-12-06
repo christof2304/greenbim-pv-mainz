@@ -160,7 +160,7 @@ function moduleLegen() {
   zeige(`<b>${auswahlId}</b><br>${rows}<hr>` +
     `<b>${nSum} Module · ${de(kwpSum)} kWp · ${Math.round(kwhSum).toLocaleString("de-DE")} kWh/a</b><br>` +
     `≈ ${de((kwhSum * CO2_G_PER_KWH) / 1e6)} t CO₂/a (${CO2_G_PER_KWH} g/kWh)<br>` +
-    `<span style="color:#aaa">Ohne Verschattung. Das IFC dazu erzeugt Schritt 5+6 in Python.</span>` + knoepfe());
+    `<span style="opacity:.7">Ohne Verschattung. Das IFC dazu erzeugt Schritt 5+6 in Python.</span>` + knoepfe());
 }
 
 function pythonBefehl() {
@@ -170,7 +170,7 @@ function pythonBefehl() {
     `python citygml_to_ifc.py ../data/campus_lod2.gml ${auswahlId} ../data/${auswahlId}.ifc\n` +
     `python module_layout.py ../data/${auswahlId}.ifc ../data/${auswahlId}_pv.ifc`;
   zeige(`<b>Schritt 5+6 für ${auswahlId}</b><br>Im Terminal ausführen, erste Zeile an euren Repo-Ordner anpassen (nach ZIP-Download: <code>greenbim-pv-mainz-main</code>):` +
-    `<pre style="white-space:pre-wrap;background:#111;padding:6px;border-radius:4px;font-size:12px">${cmd}</pre>` +
+    `<pre style="white-space:pre-wrap;background:rgba(0,0,0,.4);padding:6px 8px;border-radius:6px;font-size:12px">${cmd}</pre>` +
     knoepfe());
 }
 

@@ -18,13 +18,64 @@ viewer.camera.flyTo({
   duration: 0,
 });
 
-// Info-Kasten oben links (die späteren Blöcke schreiben auch hinein)
-const panel = document.createElement("div");
-panel.style.cssText =
-  "position:absolute;top:10px;left:10px;width:330px;max-height:calc(100% - 260px);overflow:auto;" +
-  "background:rgba(40,40,40,.9);color:#fff;padding:10px 12px;font:13px sans-serif;" +
-  "border-radius:6px;user-select:text";
-document.getElementById("cesiumContainer").appendChild(panel);
+// ---- Bedienoberfläche: Kästen in Glas-Optik, an der Titelleiste verschiebbar und einklappbar ----
+const stil = document.createElement("style");
+stil.textContent = `
+.glas { position:absolute; z-index:1; overflow:hidden; color:#f3f5f6; font:13px/1.45 system-ui, sans-serif;
+  background:rgba(16,22,28,.55); backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.18); border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.35); }
+.glas-kopf { display:flex; align-items:center; padding:6px 8px 6px 12px; font-weight:600; cursor:grab;
+  user-select:none; touch-action:none; background:rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.1); }
+.glas-kopf span { flex:1; }
+.glas-kopf button { all:unset; cursor:pointer; width:24px; line-height:22px; text-align:center; border-radius:6px;
+  background:none !important; border:none !important; padding:0 !important; box-shadow:none !important; }
+.glas-kopf button:hover { background:rgba(255,255,255,.18) !important; }
+.glas-inhalt { padding:10px 12px; max-height:calc(100vh - 260px); overflow:auto; user-select:text; }
+.glas.zu .glas-inhalt { display:none !important; }
+.glas hr { border:none; border-top:1px solid rgba(255,255,255,.15); margin:8px 0; }
+.glas-inhalt button, .glas select { font:inherit; color:inherit !important; background:rgba(255,255,255,.12) !important;
+  border:1px solid rgba(255,255,255,.25) !important; border-radius:8px !important; padding:4px 10px !important;
+  margin:2px 0; cursor:pointer; box-shadow:none !important; }
+.glas-inhalt button:hover { background:rgba(242,169,59,.35) !important; border-color:#f2a93b !important; }
+.glas option { color:#111; background:#fff; }
+.glas input[type=range] { accent-color:#f2a93b; }`;
+document.head.appendChild(stil);
+
+// Neuer Kasten mit Titelleiste; pos z. B. { top: 10, left: 10 } oder { bottom: 40, right: 10 }.
+// Gibt den Inhaltsbereich zurück, in den die Blöcke schreiben.
+function widget(titel, pos, breite = 350) {
+  const box = document.createElement("div");
+  box.className = "glas";
+  box.style.width = breite + "px";
+  for (const [seite, px] of Object.entries(pos)) box.style[seite] = px + "px";
+  box.innerHTML = `<div class="glas-kopf"><span>${titel}</span><button title="Ein-/Ausklappen">–</button></div>` +
+    `<div class="glas-inhalt"></div>`;
+  document.getElementById("cesiumContainer").appendChild(box);
+  const [kopf, inhalt] = box.children;
+  const knopf = kopf.querySelector("button");
+  knopf.onclick = () => { knopf.textContent = box.classList.toggle("zu") ? "+" : "–"; };
+  // Ziehen an der Titelleiste: Kasten folgt der Maus (oder dem Finger), bleibt im Bild
+  kopf.addEventListener("pointerdown", (e) => {
+    if (e.target === knopf) return;
+    for (const b of document.querySelectorAll(".glas")) b.style.zIndex = 1;
+    box.style.zIndex = 2;                                // gezogener Kasten liegt oben
+    const r = box.getBoundingClientRect(), rahmen = box.parentElement.getBoundingClientRect();
+    const dx = e.clientX - r.left, dy = e.clientY - r.top;
+    kopf.setPointerCapture(e.pointerId);
+    kopf.onpointermove = (m) => {
+      box.style.left = Math.min(Math.max(m.clientX - rahmen.left - dx, 0), rahmen.width - r.width) + "px";
+      box.style.top = Math.min(Math.max(m.clientY - rahmen.top - dy, 0), rahmen.height - kopf.offsetHeight) + "px";
+      box.style.right = box.style.bottom = "auto";
+    };
+    kopf.onpointerup = () => { kopf.onpointermove = null; };
+  });
+  return inhalt;
+}
+
+// Info-Kasten oben links (die späteren Blöcke schreiben auch hinein).
+// Cesiums eigene Infobox blenden wir aus, unser Kasten zeigt dasselbe.
+const panel = widget("Info", { top: 10, left: 10 });
+if (viewer.infoBox) viewer.infoBox.container.style.display = "none";
 const zeige = (html) => { panel.innerHTML = html; };
 
 let tileset = null;
@@ -54,16 +105,12 @@ const STICHTAGE = {
   "23.09. Herbst": "2026-09-23T{t}+02:00",
   "21.12. Winter": "2026-12-21T{t}+01:00",
 };
-const sonnenBox = document.createElement("div");
-sonnenBox.style.cssText =
-  "position:absolute;bottom:140px;left:10px;width:330px;display:flex;flex-wrap:wrap;gap:6px;" +
-  "align-items:center;background:rgba(40,40,40,.9);color:#fff;padding:6px 10px;" +
-  "font:13px sans-serif;border-radius:6px"; // unten links, über der Uhr
+const sonnenBox = widget("Sonne und Schatten", { bottom: 140, left: 10 }); // unten links, über der Uhr
+sonnenBox.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center";
 sonnenBox.innerHTML =
   `<select>${Object.keys(STICHTAGE).map((t) => `<option>${t}</option>`).join("")}</select>` +
   `<input type="range" min="300" max="1320" step="10" value="840" style="flex:1">` +
   `<span style="width:100%"></span>`;
-document.getElementById("cesiumContainer").appendChild(sonnenBox);
 const [tagWahl, zeitRegler, sonnenInfo] = sonnenBox.children;
 tagWahl.value = "21.06. Sommer";
 

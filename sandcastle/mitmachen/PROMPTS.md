@@ -81,7 +81,7 @@ Erweitere ihn so, dass jedes Gebäude nach seinem PV-Potenzial eingefärbt wird:
    Ertrag kWh/kWp des Gebäudes: 850 = blau bis 1100 = rot (HSL-Verlauf),
    Gebäude ohne lohnendes Dach grau.
 5. Legende unten rechts: Anzahl Gebäude, Summe kWp und GWh/a für den ganzen Campus,
-   Farbskala. Zahlen mit deutschem Komma.
+   Farbskala als Verlauf von 850 bis 1100 mit Beschriftung alle 50 kWh/kWp. Zahlen mit deutschem Komma.
 6. Beim Klick auf ein Gebäude zeigt der Info-Kasten zusätzlich dessen kWp, kWh/a und kWh/kWp.
 
 Gib mir den kompletten Code zurück, ohne Namen doppelt zu deklarieren.

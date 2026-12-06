@@ -30,6 +30,8 @@ Außerdem werfen die Gebäude Schatten. Unten links wählt ihr einen Stichtag (2
 
 Ohne Token gibt es keine Gebäude. Die Blöcke 2 und 3 funktionieren trotzdem, sie zeigen dann die Dachflächen.
 
+Die Kästen (Info, Sonne und Schatten, später die Legende) lassen sich an ihrer Titelleiste verschieben und mit **–** einklappen, falls sie etwas verdecken.
+
 ## 4. Block 2: PV-Potenzial berechnen und einfärben → [block2_pv_potenzial.js](block2_pv_potenzial.js)
 
 Anhängen und **Run** klicken. Der Block lädt zwei Dateien aus diesem Repo:

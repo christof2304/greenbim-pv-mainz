@@ -71,16 +71,20 @@ if (tileset) {
 // Gesamtergebnis und Legende unten rechts
 let sumKwp = 0, sumKwh = 0;
 for (const g of potenzial.values()) { sumKwp += g.kwp; sumKwh += g.kwh; }
-const legende = document.createElement("div");
-legende.style.cssText =
-  "position:absolute;bottom:40px;right:10px;background:rgba(40,40,40,.9);color:#fff;" +
-  "padding:8px 12px;font:13px sans-serif;border-radius:6px";
+// Farbskala: derselbe Verlauf wie bei den Gebäuden, Stützstellen alle 25 kWh/kWp, Beschriftung alle 50
+const stufen = [];
+for (let s = 850; s <= 1100; s += 25) stufen.push(farbe(s).toCssColorString());
+const marken = [850, 900, 950, 1000, 1050, 1100].map((w, i, a) =>
+  `<span style="position:absolute;left:${(i * 100) / (a.length - 1)}%;transform:translateX(-50%)">${w}</span>`);
+const legende = widget("PV-Potenzial Campus", { bottom: 40, right: 10 }, 310);
 legende.innerHTML =
-  `<b>PV-Potenzial Campus</b><br>${potenzial.size} Gebäude · ${Math.round(sumKwp).toLocaleString("de-DE")} kWp · ` +
-  `${(sumKwh / 1e6).toFixed(2).replace(".", ",")} GWh/a<br>` +
-  `<span style="color:#55f">■</span> 850 → <span style="color:#f44">■</span> 1100 kWh/kWp · ` +
+  `${potenzial.size} Gebäude · ${Math.round(sumKwp).toLocaleString("de-DE")} kWp · ` +
+  `${(sumKwh / 1e6).toFixed(2).replace(".", ",")} GWh/a` +
+  `<div style="margin-top:6px">Mittlerer Ertrag je Gebäude in kWh/kWp</div>` +
+  `<div style="margin:4px 14px 2px">` +
+  `<div style="height:12px;margin-bottom:2px;border-radius:2px;background:linear-gradient(to right,${stufen.join(",")})"></div>` +
+  `<div style="position:relative;height:16px">${marken.join("")}</div></div>` +
   `<span style="color:#9a9a9a">■</span> kein lohnendes Dach`;
-document.getElementById("cesiumContainer").appendChild(legende);
 
 // Beim Klick zusätzlich das Potenzial des Gebäudes zeigen
 zusatzInfo = (id) => {
