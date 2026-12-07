@@ -104,7 +104,7 @@ Hier ist mein bisheriger CesiumJS-Sandcastle-Code (ES-Modul, top-level await erl
 
 Erweitere ihn so, dass man ein Gebäude auswählen und PV-Module auf seine Dächer legen kann:
 
-1. Auswählen: Klick auf ein Gebäude färbt es gelb (feature.color), die vorher gewählte
+1. Auswählen: Klick auf ein Gebäude färbt es weiß (feature.color), die vorher gewählte
    Auswahl bekommt ihre Potenzialfarbe zurück. Im Info-Kasten erscheinen die Knöpfe
    "Module legen", "Module entfernen" und "Befehl Schritt 5+6".
 2. Module legen, für jede Dachfläche des gewählten Gebäudes (Dachflächen aus dem GeoJSON):

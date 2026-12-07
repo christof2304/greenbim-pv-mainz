@@ -47,7 +47,7 @@ Ergebnis: Die Gebäude haben jetzt Farben, von blau (850 kWh/kWp) bis rot (1100 
 
 Anhängen und **Run** klicken.
 
-1. **Auswählen:** Ein Gebäude anklicken, es wird gelb.
+1. **Auswählen:** Ein Gebäude anklicken, es wird weiß.
 2. **Module legen:** Die Module werden so verteilt wie in `python/module_layout.py`. Auf geneigten Dächern liegen sie parallel zum Dach. Auf Flachdächern sind sie 15° nach Süden aufgeständert, mit einem Reihenabstand, bei dem die Reihen sich im Winter nicht verschatten. Ihr seht die Zahl der Module, kWp, kWh/a und CO₂.
 3. **Befehl Schritt 5+6:** Zeigt den Python-Befehl, mit dem aus genau diesem Gebäude ein IFC mit PV-Modulen wird.
 

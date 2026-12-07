@@ -12,12 +12,12 @@ const WINTER_SUN = 16.6;                                      // Sonnenhöhe am 
 const MIN_YIELD = 800;                                        // darunter keine Module
 const CO2_G_PER_KWH = 380;                                    // Strommix Deutschland
 
-// ---- a) Auswählen: Klick färbt das Gebäude gelb und merkt sich die gml:id -----------
+// ---- a) Auswählen: Klick färbt das Gebäude weiß und merkt sich die gml:id -----------
 let auswahlId = null;
 let auswahlFeature = null;
 const pvModule = new Cesium.CustomDataSource("PV-Module"); // hier landen die Module
 viewer.dataSources.add(pvModule);
-const GELB = Cesium.Color.YELLOW.withAlpha(0.9);
+const WEISS = Cesium.Color.WHITE; // hebt sich von der Farbskala blau-rot und vom Grau ab
 
 handler.setInputAction((click) => {
   const picked = viewer.scene.pick(click.position);
@@ -26,7 +26,7 @@ handler.setInputAction((click) => {
   if (auswahlFeature) auswahlFeature.color = gebaeudeFarbe(auswahlId); // alte Auswahl zurückfärben
   auswahlId = id;
   auswahlFeature = picked instanceof Cesium.Cesium3DTileFeature ? picked : null;
-  if (auswahlFeature) auswahlFeature.color = GELB;
+  if (auswahlFeature) auswahlFeature.color = WEISS;
   pvModule.entities.removeAll();
   zeige(`<b>Ausgewählt: ${adresse(id)}</b><br>gml:id ${id}` + zusatzInfo(id) + knoepfe());
 }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
