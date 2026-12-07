@@ -4,8 +4,9 @@
 //  Unten an den Code im Editor anhängen, dann "Run" (F8).
 // =====================================================================
 
-// Token aus dem Zoom-Chat: die beiden // am Zeilenanfang löschen, Token einsetzen
+// Eigener ion-Token (ion.cesium.com → Access Tokens): die beiden // am Zeilenanfang löschen, Token einsetzen
 // Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";
+// Eure Asset-ID nach dem Upload von data/campus_lod2.gml (6169981 ist das Asset aus dem Vortrag)
 const ION_ASSET_ID = 6169981; // CityGML-Ausschnitt Campus HS Mainz (LoD2, als 3D Tiles)
 // Weitere Daten liegen im GitHub-Repo zur Vorlesung (mit Python aus demselben CityGML erzeugt)
 const DATA = "https://raw.githubusercontent.com/christof2304/greenbim-pv-mainz/main/data/";

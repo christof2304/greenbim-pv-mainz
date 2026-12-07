@@ -12,8 +12,8 @@ Montag, 07.12.2026, 17:00–18:30 Uhr (online)
 
 | Schritt | Was | Werkzeug | Wer |
 |---|---|---|---|
-| 1 | Cesium-ion-Account anlegen | Browser | **ihr, vorab** ([Vorbereitung](00_vorbereitung.md)) |
-| 2 | LoD2-Daten (CityGML) laden und in Cesium ion hochladen | ion | **gemeinsam** |
+| 1 | Kostenlosen Cesium-ion-Account anlegen | Browser | **ihr** ([Anleitung](#eigener-cesium-ion-account)) |
+| 2 | `data/campus_lod2.gml` in Cesium ion hochladen, Token und Asset-ID notieren | ion | **ihr** |
 | 3 | Daten in Sandcastle anzeigen, Sonnenstand berechnen | CesiumJS | **gemeinsam** |
 | 4 | Einstrahlung auf jede Dachfläche berechnen und einfärben | CesiumJS | **gemeinsam** (Mitmach-Code mit Lücken) |
 | 5 | Ein Gebäude aus CityGML in ein echtes IFC-Modell umwandeln | Python, IfcOpenShell, Bonsai | Demo |
@@ -50,11 +50,22 @@ python/
   SCHRITT6.md                Anleitung: Modulbelegung, Ertrag, Ökobilanz
 ```
 
+## Eigener Cesium-ion-Account
+
+Der Token aus dem Vortrag ist gelöscht. Für die LoD2-Gebäude in Sandcastle braucht ihr deshalb einen eigenen Account mit eigenem Upload:
+
+1. Kostenlos registrieren: https://ion.cesium.com/signup
+2. Unter **My Assets** auf **Add data** klicken, [`data/campus_lod2.gml`](data/campus_lod2.gml) hochladen und als Datentyp **CityGML** wählen. ion wandelt die Datei in 3D Tiles um; danach steht in der Asset-Liste eure **Asset-ID**.
+3. Unter **Access Tokens** den **Default Token** kopieren.
+4. In `block1_gebaeude.js` bei `Cesium.Ion.defaultAccessToken` die `//` löschen und euren Token einsetzen, bei `ION_ASSET_ID` eure Asset-ID eintragen.
+
+Den Token nicht ins Repo committen und Sandcastle-Links, in denen er steht, nicht öffentlich teilen. Ohne Account fehlen nur die grauen Gebäude: Block 2 und 3 laufen trotzdem und zeigen dann die Dachflächen.
+
 ## Schnellstart Sandcastle (Mitmachteil)
 
 1. https://sandcastle.cesium.com öffnen, **New Sandcastle** klicken.
 2. Mit der Lupe (Geocoder) nach `Lucy-Hillebrand-Straße Mainz` suchen und hinfliegen.
-3. [`block1_gebaeude.js`](sandcastle/mitmachen/block1_gebaeude.js) unten anhängen, Token aus dem Zoom-Chat einsetzen, **Run**: LoD2-Gebäude der HS.
+3. [`block1_gebaeude.js`](sandcastle/mitmachen/block1_gebaeude.js) unten anhängen, euren Token und eure Asset-ID einsetzen ([siehe oben](#eigener-cesium-ion-account)), **Run**: LoD2-Gebäude der HS.
 4. [`block2_pv_potenzial.js`](sandcastle/mitmachen/block2_pv_potenzial.js) anhängen, **Run**: Gebäude nach PV-Potenzial eingefärbt.
 5. [`block3_module.js`](sandcastle/mitmachen/block3_module.js) anhängen, **Run**: Gebäude anklicken, **Module legen**.
 

@@ -22,7 +22,7 @@ Oben rechts auf die **Lupe** klicken, `Lucy-Hillebrand-Straße Mainz` eingeben u
 
 ## 3. Block 1: LoD2-Gebäude laden → [block1_gebaeude.js](block1_gebaeude.js)
 
-Anhängen und **Run** klicken. Vorher in der Zeile `// Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";` die `//` löschen und den Token aus dem Zoom-Chat einsetzen.
+Anhängen und **Run** klicken. Vorher in der Zeile `// Cesium.Ion.defaultAccessToken = "HIER_EUREN_TOKEN_EINFÜGEN";` die `//` löschen und euren eigenen Token einsetzen, bei `ION_ASSET_ID` eure Asset-ID eintragen. Wie ihr beides bekommt (kostenloser Account, Upload von `campus_lod2.gml`): [README im Hauptordner](../../README.md#eigener-cesium-ion-account).
 
 Ergebnis: Die grauen LoD2-Gebäude aus dem CityGML stehen auf dem Campus. Ein Klick auf ein Gebäude zeigt seine Adresse, die `gml:id` und alle Attribute. Das Hauptgebäude der Hochschule, Lucy-Hillebrand-Straße 2, hat die `gml:id` `DERPLP150000jVVi`. Eine Hausnummer hat im Kataster meist nur das Hauptgebäude; Neben- und Anbauten stehen „ohne eigene Adresse“ da.
 
