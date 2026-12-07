@@ -13,10 +13,13 @@ Einen Cesium-ion-Account braucht ihr nicht. Den Token für die LoD2-Gebäude gib
 
 3. **Blender** (≥ 4.2) installieren: https://www.blender.org/download/
    Darin das Add-on **Bonsai** installieren: https://bonsaibim.org/download.html
-4. **Python** (≥ 3.11) installieren. Dieses Repo herunterladen (oben **Code → Download ZIP**, entpacken; der Ordner heißt `greenbim-pv-mainz-main`), dann im Unterordner `python/` ausführen:
+4. **Python** (≥ 3.11) installieren: https://www.python.org/downloads/
+   Unter Windows: Bietet der Installer im ersten Fenster unten das Häkchen **„Add python.exe to PATH“** an, unbedingt setzen. Sonst findet die Kommandozeile `python` und `pip` nicht.
+   Dann dieses Repo herunterladen (oben **Code → Download ZIP**, entpacken; der Ordner heißt `greenbim-pv-mainz-main`) und im Unterordner `python/` ausführen:
    ```bash
    pip install -r requirements.txt
    ```
+   Wird `pip` nicht gefunden, stattdessen `py -m pip install -r requirements.txt` verwenden.
 5. Das eigene Hausarbeitsmodell aus Revit als **IFC 4** exportieren und bereitlegen. Am Ende lassen wir es durch `ifc_roofs.py` laufen.
 
 ## Während des Vortrags

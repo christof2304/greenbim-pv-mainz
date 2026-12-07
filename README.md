@@ -6,6 +6,8 @@ Montag, 07.12.2026, 17:00–18:30 Uhr (online)
 > Muss man Software kaufen, um herauszufinden, wie viel Solarstrom ein Dach liefert?
 > Nein. In diesem Repo steckt der komplette Weg vom amtlichen 3D-Stadtmodell bis zum BIM-Modell mit PV-Belegung, und zwar ausschließlich mit offenen Werkzeugen.
 
+**Folien zum Vortrag:** [`docs/folien.pdf`](docs/folien.pdf) (23 Folien, Stand 07.12.2026)
+
 ![Ablauf](docs/ablauf.svg)
 
 | Schritt | Was | Werkzeug | Wer |
@@ -101,3 +103,4 @@ Für einen anderen Ort müssen `LAT`/`LON` in `pv_yield.py` angepasst und `data/
 - 3D-Gebäudemodelle LoD2: © GeoBasis-DE / LVermGeoRP (2026), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), Ausschnitt und Weiterverarbeitung durch den Autor
 - Wetterdaten: PVGIS © European Union, 2001–2026
 - Code: MIT-Lizenz
+- Folien: Logos und das Luftbild im Sandcastle-Screenshot (Cesium ion) unterliegen den Rechten der jeweiligen Inhaber
